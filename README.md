@@ -1,59 +1,60 @@
-# AngularCoffeeBlog
+# It's Coffee Time
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Um espaço para explorar o universo do café, conhecer sua história, descobrir métodos de preparo e
+aprender a apreciar cada xícara.
 
-## Development server
+Blog feito em Angular 22, somente frontend: componentes standalone, Signals e SCSS, com os artigos em
+arquivos TypeScript. A especificação está em [spec.md](spec.md).
 
-To start a local development server, run:
+## Como rodar
 
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Requer Node `^22.22.3`, `^24.15.0` ou `>=26`.
 
 ```bash
-ng generate component component-name
+npm install
+npm start      # http://localhost:4200
+npm test
+npm run build  # saída em dist/angular-coffee-blog/browser
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Rotas
 
-```bash
-ng generate --help
+| Rota | Página |
+|---|---|
+| `/` | Home |
+| `/artigos` | Todos os artigos (`?q=` pesquisa pelo título) |
+| `/artigo/:slug` | Leitura do artigo |
+| `/categoria/:slug` | Artigos de uma categoria |
+| `/creditos` | Créditos das fotos |
+| qualquer outra | Página não encontrada |
+
+## Estrutura
+
+```text
+src/app/
+├── core/       modelos, dados e serviços (artigos e SEO)
+├── shared/     componentes reutilizáveis
+└── pages/      uma pasta por página
+src/styles/     tokens de design e estilos globais
+public/assets/  imagens
 ```
 
-## Building
+## Como adicionar um artigo
 
-To build the project run:
+1. Coloque a imagem em `public/assets/images/`.
+2. Inclua um item em `src/app/core/data/articles.data.ts`, com `id` e `slug` únicos. `category` deve
+   ser um dos nomes de `categories.data.ts`. `content` é HTML simples.
+3. O destaque da Home é o artigo mais recente com `featured: true`.
+4. Registre o autor e a licença da foto em `CREDITS.md` e em `src/app/core/data/credits.data.ts`.
 
-```bash
-ng build
-```
+Alguns testes conferem a quantidade de artigos e precisam ser atualizados junto.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Publicação
 
-## Running unit tests
+- O servidor deve devolver `index.html` para qualquer rota (fallback de SPA).
+- Sem renderização no servidor, os metadados só existem após o JavaScript rodar, e o 404 não retorna
+  status HTTP 404.
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Créditos
 
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+As fotos têm licenças próprias, listadas em [CREDITS.md](CREDITS.md).

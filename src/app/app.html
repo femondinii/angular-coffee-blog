@@ -1,1 +1,6 @@
-<app-menu-bar></app-menu-bar>
+<button type="button" class="skip-link" (click)="focusContent()">Pular para o conteúdo</button>
+<app-header />
+<main #main class="container" tabindex="-1">
+  <router-outlet />
+</main>
+<app-footer />

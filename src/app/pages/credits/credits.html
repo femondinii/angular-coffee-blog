@@ -1,0 +1,14 @@
+<h1>Créditos</h1>
+<p>Fotos do Wikimedia Commons, redimensionadas, recomprimidas e exibidas com recortes.</p>
+
+<ul>
+  @for (photo of photos; track photo.file) {
+    <li>
+      <img [src]="'assets/images/' + photo.file" alt="" loading="lazy" />
+      <p>
+        <a [href]="photo.source">{{ photo.title }}</a>, de {{ photo.author }}. Licença
+        <a [href]="photo.licenseUrl" rel="license">{{ photo.license }}</a>.
+      </p>
+    </li>
+  }
+</ul>

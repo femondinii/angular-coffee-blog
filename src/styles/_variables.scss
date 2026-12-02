@@ -1,0 +1,35 @@
+// Tokens de design (spec §2).
+$color-brown-dark: #3b261c;
+$color-coffee: #76513b;
+$color-caramel: #c49a6c;
+$color-cream: #e9ddc9;
+$color-background: #faf8f3;
+
+$font-title: 'Playfair Display', Georgia, serif;
+$font-body: 'Inter', system-ui, sans-serif;
+
+$space-xs: 0.5rem;
+$space-sm: 1rem;
+$space-md: 1.5rem;
+$space-lg: 2.5rem;
+$space-xl: 4rem;
+
+$radius: 8px;
+$radius-pill: 999px;
+$container-width: 1100px;
+$transition: 0.2s ease;
+
+$breakpoint-tablet: 640px;
+$breakpoint-desktop: 960px;
+
+@mixin tablet-up {
+  @media (min-width: $breakpoint-tablet) {
+    @content;
+  }
+}
+
+@mixin desktop-up {
+  @media (min-width: $breakpoint-desktop) {
+    @content;
+  }
+}

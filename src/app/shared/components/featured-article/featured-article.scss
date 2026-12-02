@@ -1,0 +1,39 @@
+@use 'variables' as *;
+
+:host {
+  display: block;
+}
+
+article {
+  display: grid;
+  gap: $space-md;
+
+  @include tablet-up {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: $space-lg;
+  }
+}
+
+img {
+  width: 100%;
+  aspect-ratio: 10 / 7;
+  object-fit: cover;
+  border-radius: $radius;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $space-sm;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+time {
+  color: var(--color-coffee);
+  font-size: 0.8rem;
+}

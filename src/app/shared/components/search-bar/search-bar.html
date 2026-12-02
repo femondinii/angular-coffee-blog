@@ -1,0 +1,13 @@
+<form role="search" (submit)="submit($event)">
+  <input
+    #field
+    type="search"
+    aria-label="Buscar artigos pelo título"
+    placeholder="Buscar artigos"
+    [value]="query()"
+    (input)="query.set(field.value)"
+  />
+  <button type="submit" aria-label="Buscar">
+    <svg lucideSearch aria-hidden="true"></svg>
+  </button>
+</form>

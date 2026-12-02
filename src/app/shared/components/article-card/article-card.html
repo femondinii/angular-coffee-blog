@@ -1,0 +1,15 @@
+<article>
+  <img
+    [src]="article().imageUrl"
+    [alt]="article().title"
+    [attr.loading]="eager() ? 'eager' : 'lazy'"
+  />
+  <span class="tag">{{ article().category }}</span>
+  <h3>
+    <a [routerLink]="['/artigo', article().slug]">{{ article().title }}</a>
+  </h3>
+  <p>{{ article().excerpt }}</p>
+  <time [attr.datetime]="article().publishedAt">{{
+    article().publishedAt | date: "d 'de' MMMM 'de' y"
+  }}</time>
+</article>

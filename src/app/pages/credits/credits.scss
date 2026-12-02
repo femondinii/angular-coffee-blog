@@ -1,0 +1,35 @@
+@use 'variables' as *;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+  max-width: 44rem;
+  margin-inline: auto;
+}
+
+ul {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+}
+
+img {
+  flex: 0 0 4.5rem;
+  width: 4.5rem;
+  height: 4.5rem;
+  object-fit: cover;
+  border-radius: $radius;
+}
+
+p {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

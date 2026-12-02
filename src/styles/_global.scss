@@ -1,0 +1,141 @@
+@use 'variables' as *;
+
+:root {
+  --color-brown-dark: #{$color-brown-dark};
+  --color-coffee: #{$color-coffee};
+  --color-caramel: #{$color-caramel};
+  --color-cream: #{$color-cream};
+  --color-background: #{$color-background};
+  --font-title: #{$font-title};
+  --font-body: #{$font-body};
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+app-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+main:focus {
+  outline: none;
+}
+
+.skip-link {
+  position: absolute;
+  top: $space-xs;
+  left: $space-xs;
+  z-index: 1;
+  padding: $space-xs $space-sm;
+  border: 1px solid var(--color-coffee);
+  border-radius: $radius;
+  background-color: var(--color-background);
+  cursor: pointer;
+
+  &:not(:focus) {
+    transform: translateY(-200%);
+  }
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-brown-dark);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-title);
+  line-height: 1.2;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-coffee);
+  outline-offset: 3px;
+}
+
+.container {
+  width: 100%;
+  max-width: $container-width;
+  margin-inline: auto;
+  padding: $space-lg $space-sm;
+
+  @include tablet-up {
+    padding-inline: $space-lg;
+  }
+}
+
+.button {
+  display: inline-block;
+  padding: $space-xs $space-md;
+  border: 1px solid var(--color-caramel);
+  border-radius: $radius-pill;
+  background-color: var(--color-caramel);
+  color: var(--color-brown-dark);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color $transition;
+
+  &:hover {
+    background-color: var(--color-cream);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.tag {
+  padding: 0.15rem $space-xs;
+  border-radius: 4px;
+  background-color: var(--color-cream);
+  color: var(--color-brown-dark);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

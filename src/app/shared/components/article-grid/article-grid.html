@@ -1,0 +1,9 @@
+@if (articles().length) {
+  <ul>
+    @for (article of articles(); track article.id) {
+      <li><app-article-card [article]="article" [eager]="$index < eagerCount()" /></li>
+    }
+  </ul>
+} @else {
+  <app-empty-state [message]="emptyMessage()" />
+}

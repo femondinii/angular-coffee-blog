@@ -1,0 +1,10 @@
+@if (category(); as category) {
+  <app-article-listing
+    [heading]="category.name"
+    [description]="category.description"
+    [articles]="articles()"
+    [query]="q() ?? ''"
+  />
+} @else {
+  <app-not-found />
+}

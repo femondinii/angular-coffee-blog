@@ -1,0 +1,17 @@
+<article>
+  <img [src]="article().imageUrl" [alt]="article().title" fetchpriority="high" />
+  <div class="text">
+    <span class="tag">{{ article().category }}</span>
+    <h2>{{ article().title }}</h2>
+    <time [attr.datetime]="article().publishedAt">{{
+      article().publishedAt | date: "d 'de' MMMM 'de' y"
+    }}</time>
+    <p>{{ article().excerpt }}</p>
+    <a
+      class="button"
+      [routerLink]="['/artigo', article().slug]"
+      [attr.aria-label]="'Ler artigo: ' + article().title"
+      >Ler artigo</a
+    >
+  </div>
+</article>

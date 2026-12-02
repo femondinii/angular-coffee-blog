@@ -1,0 +1,41 @@
+@use 'variables' as *;
+
+:host {
+  display: block;
+}
+
+form {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--color-caramel);
+  border-radius: $radius-pill;
+  padding-inline: $space-sm $space-xs;
+
+  &:focus-within {
+    border-color: var(--color-coffee);
+  }
+}
+
+input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  padding-block: $space-xs;
+  font-size: 0.9rem;
+}
+
+button {
+  display: flex;
+  padding: $space-xs;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}

@@ -1,0 +1,17 @@
+<footer>
+  <div class="container">
+    <div class="about">
+      <p class="logo">It's Coffee Time</p>
+      <p>
+        Um espaço para explorar o universo do café, conhecer sua história, descobrir métodos de
+        preparo e aprender a apreciar cada xícara.
+      </p>
+    </div>
+    <nav aria-label="Rodapé">
+      @for (category of categories; track category.slug) {
+        <a [routerLink]="['/categoria', category.slug]">{{ category.name }}</a>
+      }
+    </nav>
+    <a class="credits" routerLink="/creditos">Créditos das fotos</a>
+  </div>
+</footer>
