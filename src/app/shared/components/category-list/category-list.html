@@ -1,0 +1,30 @@
+<nav aria-label="Categorias">
+  <ul>
+    <li>
+      <a
+        routerLink="/artigos"
+        [queryParams]="{ q: query() || null }"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        [routerLinkActiveOptions]="{
+          paths: 'exact',
+          queryParams: 'ignored',
+          matrixParams: 'ignored',
+          fragment: 'ignored',
+        }"
+        >Todos</a
+      >
+    </li>
+    @for (category of categories; track category.slug) {
+      <li>
+        <a
+          [routerLink]="['/categoria', category.slug]"
+          [queryParams]="{ q: query() || null }"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+          >{{ category.name }}</a
+        >
+      </li>
+    }
+  </ul>
+</nav>

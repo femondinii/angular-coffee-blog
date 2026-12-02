@@ -1,0 +1,10 @@
+@use 'variables' as *;
+
+:host {
+  display: block;
+  padding: $space-xl $space-sm;
+  border: 1px dashed var(--color-caramel);
+  border-radius: $radius;
+  color: var(--color-coffee);
+  text-align: center;
+}

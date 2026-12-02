@@ -1,0 +1,42 @@
+<header class="container">
+  <button
+    #toggle
+    type="button"
+    class="toggle"
+    aria-controls="menu"
+    [attr.aria-expanded]="menuOpen()"
+    [attr.aria-label]="menuOpen() ? 'Fechar menu' : 'Abrir menu'"
+    (click)="menuOpen.set(!menuOpen())"
+  >
+    @if (menuOpen()) {
+      <svg lucideX aria-hidden="true"></svg>
+    } @else {
+      <svg lucideMenu aria-hidden="true"></svg>
+    }
+  </button>
+
+  <a class="logo" routerLink="/" (click)="closeMenu()">It's Coffee Time</a>
+
+  <div id="menu" class="menu" [class.open]="menuOpen()">
+    <nav aria-label="Principal">
+      <a
+        routerLink="/"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        [routerLinkActiveOptions]="{ exact: true }"
+        (click)="closeMenu()"
+        >Início</a
+      >
+      <a
+        routerLink="/artigos"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        (click)="closeMenu()"
+        >Artigos</a
+      >
+    </nav>
+    @if (showSearch()) {
+      <app-search-bar [(query)]="query" (searched)="search($event)" />
+    }
+  </div>
+</header>

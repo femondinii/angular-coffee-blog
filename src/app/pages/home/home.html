@@ -1,0 +1,22 @@
+<h1 class="visually-hidden">It's Coffee Time: blog sobre o universo do café</h1>
+
+@if (featured) {
+  <section aria-label="Artigo em destaque">
+    <app-featured-article [article]="featured" />
+  </section>
+}
+
+<section aria-labelledby="recentes">
+  <div class="heading">
+    <h2 id="recentes">Artigos recentes</h2>
+    <a routerLink="/artigos">Ver todos</a>
+  </div>
+  <app-article-grid [articles]="recent" />
+</section>
+
+<section aria-labelledby="categorias">
+  <div class="heading">
+    <h2 id="categorias">Categorias</h2>
+  </div>
+  <app-category-list />
+</section>

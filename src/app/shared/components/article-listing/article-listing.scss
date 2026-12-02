@@ -1,0 +1,29 @@
+@use 'variables' as *;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 2.75rem);
+}
+
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+
+  @include desktop-up {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+app-search-bar {
+  @include desktop-up {
+    flex: 0 0 15rem;
+  }
+}

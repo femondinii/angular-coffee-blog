@@ -1,0 +1,93 @@
+@use 'variables' as *;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xl;
+}
+
+// Coluna estreita para uma leitura confortável.
+.post {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+  width: 100%;
+  max-width: 44rem;
+  margin-inline: auto;
+}
+
+.back {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: $space-xs;
+  font-size: 0.9rem;
+
+  svg {
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
+header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $space-sm;
+}
+
+.tag {
+  text-decoration: none;
+}
+
+h1 {
+  font-size: clamp(2rem, 6vw, 3rem);
+}
+
+.subtitle {
+  font-size: 1.15rem;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-xs $space-md;
+  color: var(--color-coffee);
+  font-size: 0.85rem;
+}
+
+.cover {
+  width: 100%;
+  max-height: 28rem;
+  object-fit: cover;
+  border-radius: $radius;
+}
+
+// O conteúdo entra via innerHTML, fora do encapsulamento do componente.
+.content ::ng-deep {
+  font-size: 1.05rem;
+  line-height: 1.75;
+
+  > * + * {
+    margin-top: $space-sm;
+  }
+
+  h2 {
+    margin-top: $space-lg;
+    font-size: 1.5rem;
+  }
+
+  ul,
+  ol {
+    padding-left: $space-md;
+  }
+
+  img {
+    width: 100%;
+    border-radius: $radius;
+  }
+}
+
+h2#relacionados {
+  margin-bottom: $space-md;
+}

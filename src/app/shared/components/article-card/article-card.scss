@@ -1,0 +1,58 @@
+@use 'variables' as *;
+
+article {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $space-xs;
+}
+
+img {
+  width: 100%;
+  aspect-ratio: 1 / 1.05;
+  object-fit: cover;
+  border-radius: $radius;
+  transition: opacity $transition;
+}
+
+article:hover img {
+  opacity: 0.88;
+}
+
+h3 {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 1.25rem;
+}
+
+// O link do título cobre o card inteiro.
+a {
+  text-decoration: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+article:has(a:focus-visible) {
+  outline: 2px solid var(--color-coffee);
+  outline-offset: 4px;
+}
+
+p {
+  font-size: 0.9rem;
+}
+
+time {
+  color: var(--color-coffee);
+  font-size: 0.8rem;
+}
