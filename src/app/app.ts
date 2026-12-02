@@ -1,8 +1,9 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { MenuBar } from './components/menu-bar/menu-bar';
+
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [MenuBar],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
