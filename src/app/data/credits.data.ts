@@ -1,4 +1,4 @@
-/** Atribuição das fotos. Manter em sincronia com CREDITS.md. */
+/** Autor e licença de cada foto em public/assets/images, exibidos em /creditos. */
 export const PHOTO_CREDITS = [
   {
     file: 'historia-cafe.jpg',

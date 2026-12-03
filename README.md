@@ -48,7 +48,7 @@ public/assets/  imagens
    uma das categorias de `categories.data.ts` (ex.: `CATEGORY.curiosidades`). `content` é HTML
    simples.
 3. O destaque da Home é o artigo mais recente com `featured: true`.
-4. Registre o autor e a licença da foto em `CREDITS.md` e em `src/app/data/credits.data.ts`.
+4. Registre o autor e a licença da foto em `src/app/data/credits.data.ts` (aparece em `/creditos`).
 
 Alguns testes conferem a quantidade de artigos e precisam ser atualizados junto.
 
@@ -60,4 +60,5 @@ Alguns testes conferem a quantidade de artigos e precisam ser atualizados junto.
 
 ## Créditos
 
-As fotos têm licenças próprias, listadas em [CREDITS.md](CREDITS.md).
+As fotos têm licenças próprias, listadas em [`src/app/data/credits.data.ts`](src/app/data/credits.data.ts)
+e na página `/creditos`.
