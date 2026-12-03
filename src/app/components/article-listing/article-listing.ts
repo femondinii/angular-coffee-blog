@@ -25,10 +25,9 @@ export class ArticleListing {
   /** Termo pesquisado; vem do parâmetro `q` da URL. */
   readonly query = input('');
 
-  protected readonly results = computed(() => {
-    const matches = new Set(this.articleService.searchByTitle(this.query()));
-    return this.articles().filter((article) => matches.has(article));
-  });
+  protected readonly results = computed(() =>
+    this.articleService.searchByTitle(this.query(), this.articles()),
+  );
 
   protected readonly emptyMessage = computed(() => {
     const term = this.query().trim();

@@ -6,7 +6,9 @@
     </a>
 
     <header>
-      <a class="tag" [routerLink]="['/categoria', categorySlug()]">{{ article.category }}</a>
+      <a class="tag" [routerLink]="['/categoria', article.category.slug]">{{
+        article.category.name
+      }}</a>
       <h1>{{ article.title }}</h1>
       <p class="subtitle">{{ article.subtitle }}</p>
       <p class="meta">

@@ -20,11 +20,6 @@ export class ArticleDetail {
 
   protected readonly article = computed(() => this.articleService.getBySlug(this.slug()));
 
-  protected readonly categorySlug = computed(
-    () =>
-      this.articleService.getCategories().find((c) => c.name === this.article()?.category)?.slug,
-  );
-
   constructor() {
     const seo = inject(SeoService);
     // Artigo inexistente: quem define os metadados é a página 404.

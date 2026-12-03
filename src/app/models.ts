@@ -1,12 +1,11 @@
 export interface Article {
-  id: number;
   slug: string;
   title: string;
   subtitle: string;
   content: string;
   excerpt: string;
   imageUrl: string;
-  category: string;
+  category: Category;
   author: string;
   publishedAt: string;
   readingTime: number;

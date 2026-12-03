@@ -10,35 +10,43 @@ describe('ArticleService', () => {
     const dates = service.getAll().map((a) => a.publishedAt);
     expect(dates).toHaveLength(8);
     expect(dates).toEqual([...dates].sort().reverse());
-    expect(service.getRecent(3).map((a) => a.publishedAt)).toEqual(dates.slice(0, 3));
   });
 
   it('tem slugs únicos e categorias cadastradas', () => {
     const articles = service.getAll();
-    const names = service.getCategories().map((c) => c.name);
+    const categories = service.getCategories();
     expect(new Set(articles.map((a) => a.slug)).size).toBe(articles.length);
-    expect(articles.every((a) => names.includes(a.category))).toBe(true);
+    expect(articles.every((a) => categories.includes(a.category))).toBe(true);
   });
 
-  it('retorna os destaques', () => {
-    expect(service.getFeatured().map((a) => a.slug)).toEqual(['historia-do-cafe']);
+  it('retorna o destaque', () => {
+    expect(service.getFeatured()?.slug).toBe('historia-do-cafe');
   });
 
   it('busca por slug', () => {
-    expect(service.getBySlug('historia-do-cafe')?.id).toBe(1);
+    expect(service.getBySlug('historia-do-cafe')?.title).toContain('história do café');
     expect(service.getBySlug('nao-existe')).toBeUndefined();
   });
 
   it('filtra por slug de categoria', () => {
     const result = service.getByCategory('metodos-de-preparo');
-    expect(result.map((a) => a.id).sort()).toEqual([3, 4]);
+    expect(result.map((a) => a.slug).sort()).toEqual([
+      'cafe-na-prensa-francesa',
+      'guia-do-metodo-v60',
+    ]);
     expect(service.getByCategory('nao-existe')).toEqual([]);
   });
 
   it('pesquisa no título ignorando maiúsculas e acentos', () => {
-    expect(service.searchByTitle('  ARABICA ').map((a) => a.id)).toEqual([2]);
+    expect(service.searchByTitle('  ARABICA ').map((a) => a.slug)).toEqual(['arabica-vs-robusta']);
     expect(service.searchByTitle('')).toHaveLength(8);
     expect(service.searchByTitle('chá verde')).toEqual([]);
+  });
+
+  it('pesquisa só dentro da lista recebida', () => {
+    const preparo = service.getByCategory('metodos-de-preparo');
+    expect(service.searchByTitle('prensa', preparo)).toHaveLength(1);
+    expect(service.searchByTitle('arabica', preparo)).toEqual([]);
   });
 
   it('sugere relacionados priorizando a categoria, sem repetir o artigo', () => {

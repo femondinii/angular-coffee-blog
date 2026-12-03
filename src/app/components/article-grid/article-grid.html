@@ -1,6 +1,6 @@
 @if (articles().length) {
   <ul>
-    @for (article of articles(); track article.id) {
+    @for (article of articles(); track article.slug) {
       <li><app-article-card [article]="article" [eager]="$index < eagerCount()" /></li>
     }
   </ul>

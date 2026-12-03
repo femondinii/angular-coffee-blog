@@ -1,8 +1,7 @@
 import { Injectable } from '@angular/core';
 import { ARTICLES } from '../data/articles.data';
 import { CATEGORIES } from '../data/categories.data';
-import { Article } from '../models';
-import { Category } from '../models';
+import { Article, Category } from '../models';
 
 /** Minúsculas e sem acentos, para comparar textos digitados pelo leitor. */
 const normalize = (text: string): string =>
@@ -19,16 +18,13 @@ export class ArticleService {
     b.publishedAt.localeCompare(a.publishedAt),
   );
 
-  getAll(): Article[] {
-    return [...this.articles];
+  getAll(): readonly Article[] {
+    return this.articles;
   }
 
-  getFeatured(): Article[] {
-    return this.articles.filter((article) => article.featured);
-  }
-
-  getRecent(limit: number): Article[] {
-    return this.articles.slice(0, limit);
+  /** O artigo em destaque mais recente. */
+  getFeatured(): Article | undefined {
+    return this.articles.find((article) => article.featured);
   }
 
   getBySlug(slug: string): Article | undefined {
@@ -36,24 +32,24 @@ export class ArticleService {
   }
 
   getByCategory(categorySlug: string): Article[] {
-    const category = this.getCategoryBySlug(categorySlug);
-    return this.articles.filter((article) => article.category === category?.name);
+    return this.articles.filter((article) => article.category.slug === categorySlug);
   }
 
-  searchByTitle(term: string): Article[] {
+  /** Filtra `articles` (todos, por padrão) pelo título. */
+  searchByTitle(term: string, articles: readonly Article[] = this.articles): Article[] {
     const query = normalize(term);
-    return this.articles.filter((article) => normalize(article.title).includes(query));
+    return articles.filter((article) => normalize(article.title).includes(query));
   }
 
   /** Mesma categoria primeiro; depois, quem tem mais tags em comum. */
   getRelated(article: Article, limit = 3): Article[] {
-    const score = (other: Article) =>
-      (other.category === article.category ? 100 : 0) +
+    const sameCategory = (other: Article) => Number(other.category === article.category);
+    const sharedTags = (other: Article) =>
       other.tags.filter((tag) => article.tags.includes(tag)).length;
 
     return this.articles
-      .filter((other) => other.id !== article.id && score(other) > 0)
-      .sort((a, b) => score(b) - score(a))
+      .filter((other) => other !== article && (sameCategory(other) || sharedTags(other)))
+      .sort((a, b) => sameCategory(b) - sameCategory(a) || sharedTags(b) - sharedTags(a))
       .slice(0, limit);
   }
 

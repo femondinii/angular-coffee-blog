@@ -15,11 +15,11 @@ import { FeaturedArticle } from '../../components/featured-article/featured-arti
 export class Home {
   private readonly articleService = inject(ArticleService);
 
-  protected readonly featured = this.articleService.getFeatured()[0];
+  protected readonly featured = this.articleService.getFeatured();
   /** O destaque não se repete entre os recentes. */
   protected readonly recent = this.articleService
     .getAll()
-    .filter((article) => article.id !== this.featured?.id)
+    .filter((article) => article !== this.featured)
     .slice(0, 6);
 
   constructor() {
