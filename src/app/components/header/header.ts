@@ -3,7 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { LucideMenu, LucideX } from '@lucide/angular';
 import { filter, map } from 'rxjs';
-import { ArticleService } from '../../../core/services/article.service';
+import { ArticleService } from '../../services/article.service';
 import { SearchBar } from '../search-bar/search-bar';
 
 @Component({

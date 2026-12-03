@@ -2,8 +2,8 @@ import { Component, ElementRef, inject, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map, distinctUntilChanged, skip } from 'rxjs';
-import { Footer } from './shared/components/footer/footer';
-import { Header } from './shared/components/header/header';
+import { Footer } from './components/footer/footer';
+import { Header } from './components/header/header';
 
 @Component({
   imports: [Footer, Header, RouterOutlet],

@@ -32,8 +32,10 @@ npm run build  # saída em dist/angular-coffee-blog/browser
 
 ```text
 src/app/
-├── core/       modelos, dados e serviços (artigos e SEO)
-├── shared/     componentes reutilizáveis
+├── models.ts   interfaces Article e Category
+├── data/       artigos, categorias e créditos das fotos
+├── services/   ArticleService (consultas) e SeoService (título e descrição)
+├── components/ componentes reutilizáveis
 └── pages/      uma pasta por página
 src/styles/     tokens de design e estilos globais
 public/assets/  imagens
@@ -42,10 +44,10 @@ public/assets/  imagens
 ## Como adicionar um artigo
 
 1. Coloque a imagem em `public/assets/images/`.
-2. Inclua um item em `src/app/core/data/articles.data.ts`, com `id` e `slug` únicos. `category` deve
+2. Inclua um item em `src/app/data/articles.data.ts`, com `id` e `slug` únicos. `category` deve
    ser um dos nomes de `categories.data.ts`. `content` é HTML simples.
 3. O destaque da Home é o artigo mais recente com `featured: true`.
-4. Registre o autor e a licença da foto em `CREDITS.md` e em `src/app/core/data/credits.data.ts`.
+4. Registre o autor e a licença da foto em `CREDITS.md` e em `src/app/data/credits.data.ts`.
 
 Alguns testes conferem a quantidade de artigos e precisam ser atualizados junto.
 

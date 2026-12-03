@@ -1,7 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Article } from '../../../core/models/article.model';
+import { Article } from '../../models';
 
 @Component({
   imports: [DatePipe, RouterLink],

@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { Meta, Title } from '@angular/platform-browser';
 import { Router, provideRouter, withComponentInputBinding } from '@angular/router';
 import { App } from './app';
-import { ArticleService } from './core/services/article.service';
+import { ArticleService } from './services/article.service';
 import { routes } from './app.routes';
 
 describe('App', () => {

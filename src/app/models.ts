@@ -13,3 +13,9 @@ export interface Article {
   featured: boolean;
   tags: string[];
 }
+
+export interface Category {
+  slug: string;
+  name: string;
+  description: string;
+}

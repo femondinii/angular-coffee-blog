@@ -1,8 +1,8 @@
 import { Component, computed, effect, inject, input } from '@angular/core';
 import { Router } from '@angular/router';
-import { Article } from '../../../core/models/article.model';
-import { ArticleService } from '../../../core/services/article.service';
-import { SeoService } from '../../../core/services/seo.service';
+import { Article } from '../../models';
+import { ArticleService } from '../../services/article.service';
+import { SeoService } from '../../services/seo.service';
 import { ArticleGrid } from '../article-grid/article-grid';
 import { CategoryList } from '../category-list/category-list';
 import { SearchBar } from '../search-bar/search-bar';

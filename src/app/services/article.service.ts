@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
 import { ARTICLES } from '../data/articles.data';
 import { CATEGORIES } from '../data/categories.data';
-import { Article } from '../models/article.model';
-import { Category } from '../models/category.model';
+import { Article } from '../models';
+import { Category } from '../models';
 
 /** Minúsculas e sem acentos, para comparar textos digitados pelo leitor. */
 const normalize = (text: string): string =>

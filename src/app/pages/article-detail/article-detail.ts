@@ -2,9 +2,9 @@ import { DatePipe } from '@angular/common';
 import { Component, computed, effect, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LucideArrowLeft } from '@lucide/angular';
-import { ArticleService } from '../../core/services/article.service';
-import { SeoService } from '../../core/services/seo.service';
-import { ArticleGrid } from '../../shared/components/article-grid/article-grid';
+import { ArticleService } from '../../services/article.service';
+import { SeoService } from '../../services/seo.service';
+import { ArticleGrid } from '../../components/article-grid/article-grid';
 import { NotFound } from '../not-found/not-found';
 
 @Component({

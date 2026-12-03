@@ -1,5 +1,5 @@
 import { Component, input } from '@angular/core';
-import { Article } from '../../../core/models/article.model';
+import { Article } from '../../models';
 import { ArticleCard } from '../article-card/article-card';
 import { EmptyState } from '../empty-state/empty-state';
 

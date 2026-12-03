@@ -1,6 +1,6 @@
 import { Component, computed, inject, input } from '@angular/core';
-import { ArticleService } from '../../core/services/article.service';
-import { ArticleListing } from '../../shared/components/article-listing/article-listing';
+import { ArticleService } from '../../services/article.service';
+import { ArticleListing } from '../../components/article-listing/article-listing';
 import { NotFound } from '../not-found/not-found';
 
 @Component({

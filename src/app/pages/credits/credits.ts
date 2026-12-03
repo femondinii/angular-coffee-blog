@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
-import { PHOTO_CREDITS } from '../../core/data/credits.data';
-import { SeoService } from '../../core/services/seo.service';
+import { PHOTO_CREDITS } from '../../data/credits.data';
+import { SeoService } from '../../services/seo.service';
 
 @Component({
   selector: 'app-credits',

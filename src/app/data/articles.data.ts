@@ -1,4 +1,4 @@
-import { Article } from '../models/article.model';
+import { Article } from '../models';
 
 const AUTHOR = "It's Coffee Time";
 

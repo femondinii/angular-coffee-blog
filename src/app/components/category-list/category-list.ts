@@ -1,6 +1,6 @@
 import { Component, inject, input } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { ArticleService } from '../../../core/services/article.service';
+import { ArticleService } from '../../services/article.service';
 
 @Component({
   imports: [RouterLink, RouterLinkActive],
