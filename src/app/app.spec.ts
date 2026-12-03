@@ -6,17 +6,6 @@ import { ArticleService } from './services/article.service';
 import { routes } from './app.routes';
 
 describe('App', () => {
-  // A primeira carga das páginas é lenta no ambiente de teste; não conta no limite de cada teste.
-  beforeAll(async () => {
-    await Promise.all([
-      import('./pages/home/home'),
-      import('./pages/article-list/article-list'),
-      import('./pages/article-detail/article-detail'),
-      import('./pages/credits/credits'),
-      import('./pages/not-found/not-found'),
-    ]);
-  }, 30_000);
-
   const setup = async () => {
     TestBed.configureTestingModule({
       providers: [provideRouter(routes, withComponentInputBinding())],
