@@ -5,5 +5,5 @@
     }
   </ul>
 } @else {
-  <app-empty-state [message]="emptyMessage()" />
+  <p class="empty" role="status">{{ emptyMessage() }}</p>
 }

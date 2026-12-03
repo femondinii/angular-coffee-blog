@@ -1,0 +1,16 @@
+@if (page(); as page) {
+  <div>
+    <h1>{{ page.title }}</h1>
+    <p>{{ page.description }}</p>
+  </div>
+
+  <div class="filters">
+    <app-category-list [query]="query()" />
+    <app-search-bar [query]="query()" (queryChange)="search($event)" />
+  </div>
+
+  <h2 class="visually-hidden">Resultados</h2>
+  <app-article-grid [articles]="results()" [emptyMessage]="emptyMessage()" />
+} @else {
+  <app-not-found />
+}

@@ -9,7 +9,5 @@
     <a [routerLink]="['/artigo', article().slug]">{{ article().title }}</a>
   </h3>
   <p>{{ article().excerpt }}</p>
-  <time [attr.datetime]="article().publishedAt">{{
-    article().publishedAt | date: "d 'de' MMMM 'de' y"
-  }}</time>
+  <time [attr.datetime]="article().publishedAt">{{ article().publishedAt | date }}</time>
 </article>

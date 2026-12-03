@@ -1,14 +1,14 @@
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { routes } from '../app.routes';
+import { routes } from '../../app.routes';
 
 describe('Listagem e categorias', () => {
   let harness: RouterTestingHarness;
 
   // A primeira carga das páginas é lenta no ambiente de teste; não conta no limite de cada teste.
   beforeAll(async () => {
-    await Promise.all([import('./articles/articles'), import('./category/category')]);
+    await import('./article-list');
   }, 30_000);
 
   beforeEach(async () => {
@@ -32,7 +32,7 @@ describe('Listagem e categorias', () => {
 
     await harness.navigateByUrl('/artigos?q=xyz');
     expect(titles()).toEqual([]);
-    expect(page().querySelector('app-empty-state')?.textContent).toContain('“xyz”');
+    expect(page().querySelector('[role=status]')?.textContent).toContain('“xyz”');
   });
 
   it('atualiza a URL e os resultados ao digitar', async () => {

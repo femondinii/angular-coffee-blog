@@ -10,9 +10,8 @@ describe('App', () => {
   beforeAll(async () => {
     await Promise.all([
       import('./pages/home/home'),
-      import('./pages/articles/articles'),
+      import('./pages/article-list/article-list'),
       import('./pages/article-detail/article-detail'),
-      import('./pages/category/category'),
       import('./pages/credits/credits'),
       import('./pages/not-found/not-found'),
     ]);

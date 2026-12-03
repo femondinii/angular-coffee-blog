@@ -7,7 +7,7 @@ export const routes: Routes = [
   },
   {
     path: 'artigos',
-    loadComponent: () => import('./pages/articles/articles').then((m) => m.Articles),
+    loadComponent: () => import('./pages/article-list/article-list').then((m) => m.ArticleList),
   },
   {
     path: 'artigo/:slug',
@@ -16,7 +16,7 @@ export const routes: Routes = [
   },
   {
     path: 'categoria/:slug',
-    loadComponent: () => import('./pages/category/category').then((m) => m.Category),
+    loadComponent: () => import('./pages/article-list/article-list').then((m) => m.ArticleList),
   },
   {
     path: 'creditos',

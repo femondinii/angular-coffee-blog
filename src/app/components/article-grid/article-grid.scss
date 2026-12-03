@@ -17,3 +17,11 @@ ul {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+.empty {
+  padding: $space-xl $space-sm;
+  border: 1px dashed var(--color-caramel);
+  border-radius: $radius;
+  color: var(--color-coffee);
+  text-align: center;
+}

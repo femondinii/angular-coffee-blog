@@ -3,9 +3,7 @@
   <div class="text">
     <span class="tag">{{ article().category.name }}</span>
     <h2>{{ article().title }}</h2>
-    <time [attr.datetime]="article().publishedAt">{{
-      article().publishedAt | date: "d 'de' MMMM 'de' y"
-    }}</time>
+    <time [attr.datetime]="article().publishedAt">{{ article().publishedAt | date }}</time>
     <p>{{ article().excerpt }}</p>
     <a
       class="button"

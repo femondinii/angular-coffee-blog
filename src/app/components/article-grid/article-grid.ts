@@ -1,10 +1,9 @@
 import { Component, input } from '@angular/core';
 import { Article } from '../../models';
 import { ArticleCard } from '../article-card/article-card';
-import { EmptyState } from '../empty-state/empty-state';
 
 @Component({
-  imports: [ArticleCard, EmptyState],
+  imports: [ArticleCard],
   selector: 'app-article-grid',
   styleUrl: './article-grid.scss',
   templateUrl: './article-grid.html',
