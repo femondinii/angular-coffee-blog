@@ -25,14 +25,7 @@ export class ArticleDetail {
     // Artigo inexistente: quem define os metadados é a página 404.
     effect(() => {
       const article = this.article();
-      if (article) {
-        seo.set({
-          title: article.title,
-          description: article.excerpt,
-          image: article.imageUrl,
-          type: 'article',
-        });
-      }
+      if (article) seo.set({ title: article.title, description: article.excerpt });
     });
   }
 

@@ -1,4 +1,4 @@
-import { DOCUMENT, Injectable, inject } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 
 const SITE = "It's Coffee Time";
@@ -9,34 +9,19 @@ export interface PageMeta {
   /** Sem o nome do site; omitido na Home. */
   title?: string;
   description?: string;
-  image?: string;
-  type?: 'website' | 'article';
+  /** Pede aos buscadores que não indexem a página (usado no 404). */
   noIndex?: boolean;
 }
 
-/** Título e metadados básicos de cada página (RNF07). */
+/** Título e descrição de cada página (RNF07). */
 @Injectable({ providedIn: 'root' })
 export class SeoService {
   private readonly title = inject(Title);
   private readonly meta = inject(Meta);
-  private readonly document = inject(DOCUMENT);
 
-  set({ title, description, image, type = 'website', noIndex }: PageMeta): void {
-    const fullTitle = title ? `${title} | ${SITE}` : SITE;
-    const text = description || DEFAULT_DESCRIPTION;
-
-    this.title.setTitle(fullTitle);
-    this.meta.updateTag({ name: 'description', content: text });
-    this.meta.updateTag({ property: 'og:title', content: fullTitle });
-    this.meta.updateTag({ property: 'og:description', content: text });
-    this.meta.updateTag({ property: 'og:type', content: type });
-
-    if (image) {
-      const url = new URL(image, this.document.baseURI).href;
-      this.meta.updateTag({ property: 'og:image', content: url });
-    } else {
-      this.meta.removeTag('property="og:image"');
-    }
+  set({ title, description, noIndex }: PageMeta): void {
+    this.title.setTitle(title ? `${title} | ${SITE}` : SITE);
+    this.meta.updateTag({ name: 'description', content: description || DEFAULT_DESCRIPTION });
 
     if (noIndex) {
       this.meta.updateTag({ name: 'robots', content: 'noindex' });

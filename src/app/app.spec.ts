@@ -64,13 +64,11 @@ describe('App', () => {
 
     await go('/artigo/historia-do-cafe');
     expect(title.getTitle()).toBe("A história do café: da Etiópia ao mundo | It's Coffee Time");
-    expect(meta.getTag('property="og:image"')?.content).toContain('historia-cafe.jpg');
     expect(meta.getTag('name="description"')?.content).toContain('Das montanhas');
 
     await go('/artigo/nao-existe');
     expect(title.getTitle()).toBe("Página não encontrada | It's Coffee Time");
     expect(meta.getTag('name="robots"')?.content).toBe('noindex');
-    expect(meta.getTag('property="og:image"')).toBeNull();
 
     await go('/categoria/curiosidades');
     expect(title.getTitle()).toBe("Curiosidades | It's Coffee Time");
