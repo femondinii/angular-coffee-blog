@@ -3,7 +3,6 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { LucideMenu, LucideX } from '@lucide/angular';
 import { filter, map } from 'rxjs';
-import { ArticleService } from '../../services/article.service';
 import { SearchBar } from '../search-bar/search-bar';
 
 @Component({
@@ -17,7 +16,6 @@ export class Header {
   private readonly router = inject(Router);
   protected readonly menuOpen = signal(false);
   protected readonly query = signal('');
-  private readonly articleService = inject(ArticleService);
 
   private readonly url = toSignal(
     this.router.events.pipe(
@@ -28,11 +26,9 @@ export class Header {
   );
 
   /** A listagem e as categorias já têm campo de busca próprio. */
-  protected readonly showSearch = computed(() => {
-    const [, section, slug] = this.url().split(/[?#]/)[0].split('/');
-    if (section === 'artigos') return false;
-    return !(section === 'categoria' && this.articleService.getCategoryBySlug(slug));
-  });
+  protected readonly showSearch = computed(
+    () => !this.url().startsWith('/artigos') && !this.url().startsWith('/categoria/'),
+  );
 
   private readonly toggle = viewChild.required<ElementRef<HTMLButtonElement>>('toggle');
 
