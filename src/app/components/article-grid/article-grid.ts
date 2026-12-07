@@ -1,0 +1,16 @@
+import { Component, input } from '@angular/core';
+import { Article } from '../../models';
+import { ArticleCard } from '../article-card/article-card';
+
+@Component({
+  imports: [ArticleCard],
+  selector: 'app-article-grid',
+  styleUrl: './article-grid.scss',
+  templateUrl: './article-grid.html',
+})
+export class ArticleGrid {
+  readonly articles = input.required<readonly Article[]>();
+  /** Quantas imagens carregar de imediato; 0 quando o grid fica abaixo da dobra. */
+  readonly eagerCount = input(3);
+  readonly emptyMessage = input('Nenhum artigo encontrado.');
+}

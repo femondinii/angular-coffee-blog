@@ -6,14 +6,14 @@
     </a>
 
     <header>
-      <a class="tag" [routerLink]="['/categoria', categorySlug()]">{{ article.category }}</a>
+      <a class="tag" [routerLink]="['/categoria', article.category.slug]">{{
+        article.category.name
+      }}</a>
       <h1>{{ article.title }}</h1>
       <p class="subtitle">{{ article.subtitle }}</p>
       <p class="meta">
         <span>Por {{ article.author }}</span>
-        <time [attr.datetime]="article.publishedAt">{{
-          article.publishedAt | date: "d 'de' MMMM 'de' y"
-        }}</time>
+        <time [attr.datetime]="article.publishedAt">{{ article.publishedAt | date }}</time>
         <span>{{ article.readingTime }} min de leitura</span>
       </p>
     </header>

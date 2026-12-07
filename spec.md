@@ -243,34 +243,32 @@ Sugestão de organização:
 ```text
 src/
 ├── app/
-│   ├── core/
-│   │   ├── models/
-│   │   │   └── article.model.ts
-│   │   ├── data/
-│   │   │   └── articles.data.ts
-│   │   └── services/
-│   │       └── article.service.ts
+│   ├── models.ts
+│   ├── data/
+│   │   ├── articles.data.ts
+│   │   ├── categories.data.ts
+│   │   └── credits.data.ts
+│   ├── services/
+│   │   ├── article.service.ts
+│   │   └── seo.service.ts
 │   │
-│   ├── shared/
-│   │   ├── components/
-│   │   │   ├── header/
-│   │   │   ├── footer/
-│   │   │   ├── article-card/
-│   │   │   ├── featured-article/
-│   │   │   ├── category-list/
-│   │   │   ├── search-bar/
-│   │   │   ├── article-grid/
-│   │   │   └── empty-state/
-│   │   └── pipes/
+│   ├── components/
+│   │   ├── header/
+│   │   ├── footer/
+│   │   ├── article-card/
+│   │   ├── featured-article/
+│   │   ├── category-list/
+│   │   ├── search-bar/
+│   │   └── article-grid/
 │   │
 │   ├── pages/
 │   │   ├── home/
-│   │   ├── articles/
+│   │   ├── article-list/     (/artigos e /categoria/:slug)
 │   │   ├── article-detail/
-│   │   ├── category/
+│   │   ├── credits/
 │   │   └── not-found/
 │   │
-│   ├── app.component.ts
+│   ├── app.ts
 │   ├── app.routes.ts
 │   └── app.config.ts
 │
@@ -347,7 +345,7 @@ Criar um `ArticleService` responsável por centralizar o acesso aos artigos.
 
 Inicialmente, os dados serão importados do arquivo estático:
 
-`src/app/core/data/articles.data.ts`
+`src/app/data/articles.data.ts`
 
 Responsabilidades do serviço:
 

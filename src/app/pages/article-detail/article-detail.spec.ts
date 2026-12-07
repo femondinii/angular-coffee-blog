@@ -6,11 +6,6 @@ import { routes } from '../../app.routes';
 describe('Detalhe do artigo', () => {
   let harness: RouterTestingHarness;
 
-  // A primeira carga da página é lenta no ambiente de teste; não conta no limite de cada teste.
-  beforeAll(async () => {
-    await import('./article-detail');
-  }, 30_000);
-
   beforeEach(async () => {
     TestBed.configureTestingModule({
       providers: [provideRouter(routes, withComponentInputBinding())],

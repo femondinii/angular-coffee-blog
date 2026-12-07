@@ -1,10 +1,10 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ArticleService } from '../../core/services/article.service';
-import { SeoService } from '../../core/services/seo.service';
-import { ArticleGrid } from '../../shared/components/article-grid/article-grid';
-import { CategoryList } from '../../shared/components/category-list/category-list';
-import { FeaturedArticle } from '../../shared/components/featured-article/featured-article';
+import { ArticleService } from '../../services/article.service';
+import { SeoService } from '../../services/seo.service';
+import { ArticleGrid } from '../../components/article-grid/article-grid';
+import { CategoryList } from '../../components/category-list/category-list';
+import { FeaturedArticle } from '../../components/featured-article/featured-article';
 
 @Component({
   imports: [ArticleGrid, CategoryList, FeaturedArticle, RouterLink],
@@ -15,11 +15,11 @@ import { FeaturedArticle } from '../../shared/components/featured-article/featur
 export class Home {
   private readonly articleService = inject(ArticleService);
 
-  protected readonly featured = this.articleService.getFeatured()[0];
+  protected readonly featured = this.articleService.getFeatured();
   /** O destaque não se repete entre os recentes. */
   protected readonly recent = this.articleService
     .getAll()
-    .filter((article) => article.id !== this.featured?.id)
+    .filter((article) => article !== this.featured)
     .slice(0, 6);
 
   constructor() {
